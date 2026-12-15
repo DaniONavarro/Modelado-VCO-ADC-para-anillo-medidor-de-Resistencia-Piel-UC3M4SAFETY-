@@ -1,6 +1,9 @@
 # Modelado-VCO-ADC-para-anillo-medidor-de-Resistencia-Piel-UC3M4SAFETY-
-Modelado MATLAB/SIMULINK (En ejecución) para aplicaciones de proteccion de violencia a mujeres
+Modelado MATLAB/SIMULINK (En ejecución) para aplicaciones de protección de violencia a mujeres. El trabajo consiste en el modelado, experimentación y validación del funcionamiento del circuito realizado por una persona para su investigación. El circuito se desarrollo para tecnología flexible (probado, mal resultado) y TSMC65 (Verificación en proceso realizada por mi).
 
-El modelado esta en proceso, se adjunta información de la frecuencia ante diferentes niveles de entrada del circuito real
+En primer lugar siguiendo el montaje electrónico que combina parte analógica y digital, se llevará a cabo el modelado mediante MATLAB/SIMULINK para probar la conversión de la señal de entrada mediante la topología VCO-ADC (5 etapas con detección de flancos de subida y bajada), etapa de conversión digital aplicando filtros de diezmado que mejoren la conversión de la señal y cálculo de SNR/SNDR/SQNR del sistema, analizando mediante FFT efectos producidos por la conversión de la señal o la no linealidad del VCO-ADC (Excel adjunto).
 
-En la versión actual sin terminar, se modela un VCO-ADC modelado mediante un anillo de inversores (NOT) de 5 etapas, acompañado de un filtro de diezmado para mejorar la conversión digital de la señal de entrada.
+Posteriormente se introducirá en el modelado un acondicionamiento mediante un puente Wheatstone de una rama constituido por una resistencia fija y la propia resistencia de la piel, y en otra rama la implementación de un potenciómetro digital de 256 posiciones. Aprovechando el potenciómetro digital se logrará cerrar el lazo ajustando la posición del mismo según la salida del sistema, permitiendo con el valor digital (alpha) saber la resistencia eléctrica de la piel.
+
+Posteriormente, cuando se finalice el modelado se llevará a cabo la validación del circuito real en laboratorio, comprobar si funciona, efectividad de la conversión de la señal, SNR/SQNR/SDR real para validar si hay mucha influencia, etc.
+Actualmente de la parte experimental solo se ha probado el rango de funcionamiento de la tensión de entrada del dispositivo y como varía la frecuencia de oscilación al variar la tensión de entrada (Necesario para el modelado para introducir el polinomio que permita que el VCO simulado tenga frecuencias aproximadas al real y evaluar los efectos de la no linealidad en la simulacion).
